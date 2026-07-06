@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Cutie ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#090909;
+overflow-x:hidden;
+color:white;
+
+}
+
+body::before{
+
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#ff8fb8 0%,transparent 40%),
+radial-gradient(circle at bottom,#d4af37 0%,transparent 40%);
+opacity:.18;
+z-index:-2;
+
+}
+
+.container{
+
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+
+}
+
+h1{
+
+font-size:65px;
+font-family:'Great Vibes',cursive;
+color:#ffb6c1;
+text-shadow:0 0 20px #ff4f81;
+
+}
+
+h2{
+
+margin-top:15px;
+font-weight:300;
+letter-spacing:3px;
+color:#d4af37;
+
+}
+
+.card{
+
+margin-top:40px;
+max-width:700px;
+padding:35px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,.15);
+box-shadow:0 0 40px rgba(255,192,203,.2);
+
+}
+
+#typing{
+
+font-size:20px;
+line-height:1.9;
+
+}
+
+button{
+
+margin-top:35px;
+padding:16px 40px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff4f81,#d4af37);
+color:white;
+cursor:pointer;
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+.heart{
+
+position:fixed;
+bottom:-30px;
+font-size:25px;
+animation:float 7s linear infinite;
+opacity:.8;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+15%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+#love{
+
+display:none;
+margin-top:40px;
+font-size:26px;
+line-height:2;
+
+}
+
+audio{
+
+display:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>For Cutie ❤️</h1>
+
+<h2>From Yug ✨</h2>
+
+<div class="card">
+
+<p id="typing"></p>
+
+<button onclick="showLove()">
+Open My Heart ❤️
+</button>
+
+<div id="love">
+
+<h3>I Just Want To Say...</h3>
+
+<p>
+
+Thank you for making every single day more beautiful.
+
+One month may sound small,
+
+but every conversation with you became a memory I'll always cherish.
+
+You make ordinary moments feel special.
+
+I don't know what the future holds,
+
+but I truly hope you stay in my life.
+
+❤️
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="song" loop>
+
+<source src="song.mp3" type="audio/mpeg">
+
+</audio>
+<script>
+
+const text = `Hey Cutie ❤️
+
+Pata bhi nahi chala kab ek month itni jaldi nikal gaya.
+
+Har notification mein tumhari yaad aati hai.
+
+Har smile ke peeche ek wajah hoti hai...
+Aur meri smile ki wajah tum ho.
+
+Thank you for making my days beautiful.
+
+I hope ye sirf beginning ho...
+
+❤️ — Yug`;
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,40);
+
+}
+
+}
+
+window.onload=()=>{
+
+typeWriter();
+
+createHearts();
+
+setTimeout(()=>{
+
+document.getElementById("song").play().catch(()=>{});
+
+},1000);
+
+}
+
+function showLove(){
+
+document.getElementById("love").style.display="block";
+
+document.getElementById("love").scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+burst();
+
+}
+
+function createHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"❤️":"💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+},250);
+
+}
+
+function burst(){
+
+for(let j=0;j<40;j++){
+
+setTimeout(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=(40+Math.random()*20)+"vw";
+
+heart.style.animationDuration="3s";
+
+heart.style.fontSize=(25+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},3000);
+
+},j*60);
+
+}
+
+}
+
+</script>
+<style>
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+transition:.6s;
+}
+
+.popup-box{
+width:90%;
+max-width:420px;
+background:#111;
+border:2px solid #d4af37;
+border-radius:25px;
+padding:30px;
+text-align:center;
+box-shadow:0 0 40px rgba(255,192,203,.4);
+}
+
+.popup-box h2{
+color:#ffb6c1;
+margin-bottom:15px;
+font-family:'Great Vibes',cursive;
+font-size:42px;
+}
+
+.popup-box p{
+line-height:1.8;
+margin-bottom:20px;
+}
+
+.popup button{
+margin-top:10px;
+}
+
+.counter{
+margin-top:25px;
+font-size:22px;
+color:#ffd36b;
+font-weight:600;
+}
+
+#secret{
+display:none;
+margin-top:25px;
+padding:20px;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+animation:fadeIn 1s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+footer{
+margin:60px 0 20px;
+font-size:15px;
+opacity:.8;
+}
+
+</style>
+
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h2>Hey Cutie ❤️</h2>
+
+<p>
+This little surprise is just for you.
+Thank you for making this one month so beautiful.
+</p>
+
+<button onclick="startJourney()">
+Open ❤️
+</button>
+
+</div>
+
+</div>
+
+<div class="counter" id="counter"></div>
+
+<div style="text-align:center;">
+<button onclick="showSecret()">
+🎁 One More Surprise
+</button>
+
+<div id="secret">
+
+<h2 style="font-family:'Great Vibes',cursive;color:#ffb6c1;">
+Dear Cutie ❤️
+</h2>
+
+<p style="margin-top:15px;line-height:2;">
+
+Maybe we're still writing the first chapter of our story...
+
+But I already know one thing.
+
+Talking to you has become the best part of my day.
+
+Your smile is beautiful,
+your heart is even more beautiful.
+
+Thank you for coming into my life.
+
+Stay the way you are...
+
+Because that's exactly how I like you.
+
+❤️
+
+</p>
+
+</div>
+
+</div>
+
+<footer>
+
+Made with ❤️ by <b>Yug</b>
+
+</footer>
+
+<script>
+
+function startJourney(){
+
+document.getElementById("popup").style.opacity="0";
+
+setTimeout(()=>{
+
+document.getElementById("popup").style.display="none";
+
+},600);
+
+}
+
+function showSecret(){
+
+document.getElementById("secret").style.display="block";
+
+burst();
+
+}
+
+const startDate = new Date("2026-06-06");
+
+function updateCounter(){
+
+const now = new Date();
+
+const diff = now - startDate;
+
+const days = Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("counter").innerHTML =
+"❤️ Together for <b>"+days+"</b> beautiful days ❤️";
+
+}
+
+updateCounter();
+setInterval(updateCounter,60000);
+
+</script>
+
+</body>
+</html>
